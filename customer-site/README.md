@@ -104,3 +104,8 @@ Capacitor uygulama kimliği `at.bolet.donerwien` başlangıç değeridir; geliş
 ## Görseller ve ikonlar
 
 Uygulamadaki yemek ve ortam fotoğrafları uzak Unsplash görsel adreslerinden yüklenir ve arayüzde temsilî oldukları belirtilir. Gerçek BOLET fotoğraflarıyla değiştirirken `app.js`, `index.html` ve ürün kartı görsel URL'lerini güncelleyin. Marka simgesi `public/assets/mark.svg`; uygulama ikonları `icon.svg`, `icon-512.png`, `icon-1024.png` ve `apple-touch-icon.png` dosyalarıdır.
+
+## Vercel deployment
+
+Set the Vercel project Root Directory to `customer-site`. The Vercel API handlers live in `customer-site/api` and are available only when this project root is selected.
+
