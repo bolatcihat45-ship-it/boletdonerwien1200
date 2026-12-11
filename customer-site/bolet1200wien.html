@@ -72,6 +72,7 @@ section{scroll-margin-top:66px;padding:51px 0}.sectionhead{margin-bottom:20px}.s
 .ai-free-try{width:100%;margin:9px 0 3px;min-height:42px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s}.ai-free-try:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.55)}
 #freeVoiceDialog{width:min(560px,calc(100vw - 28px));max-width:none;max-height:min(82vh,760px);padding:0;border:1px solid rgba(255,255,255,.15);border-radius:22px;background:#171310;color:#f7f0e8;box-shadow:0 30px 100px rgba(0,0,0,.6)}#freeVoiceDialog::backdrop{background:rgba(8,6,5,.78);backdrop-filter:blur(6px)}
 .free-voice-inner{padding:22px;display:grid;gap:15px}.free-voice-top{display:flex;justify-content:space-between;align-items:start;gap:15px}.free-voice-kicker{color:#ff282d;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.free-voice-title{margin:6px 0 0;font-family:Georgia,serif;font-size:clamp(25px,6vw,34px);font-weight:500}.free-voice-close{width:38px;height:38px;border:1px solid rgba(255,255,255,.18);border-radius:50%;background:transparent;color:inherit;font-size:22px;cursor:pointer}.free-voice-note{margin:0;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.04);color:#cfc6bc;font-size:12px;line-height:1.55}.free-voice-log{height:min(40vh,330px);overflow:auto;display:flex;flex-direction:column;gap:10px;padding:3px}.free-voice-msg{max-width:88%;padding:11px 13px;border-radius:14px;font-size:13px;line-height:1.5;white-space:pre-wrap}.free-voice-msg.assistant{align-self:flex-start;border:1px solid rgba(255,255,255,.1);background:#24201c}.free-voice-msg.user{align-self:flex-end;background:#e81520;color:white}.free-voice-controls{display:grid;grid-template-columns:1fr auto auto;gap:8px}.free-voice-input{min-width:0;padding:12px 13px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:#100e0c;color:#fff;font:inherit}.free-voice-action{min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:#24201c;color:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer}.free-voice-action.primary{border-color:#ed101b;background:#ed101b}.free-voice-action:disabled{opacity:.5;cursor:not-allowed}.free-voice-call{display:none;text-align:center;text-decoration:none}.free-voice-call.visible{display:block}.free-voice-mic-status{min-height:14px;color:#ff6e70;font-size:11px}.free-voice-foot{margin:0;color:#9b9187;font-size:10px;line-height:1.5}
+.free-voice-msg a{color:#f4b65d;text-decoration:underline;text-underline-offset:2px}.free-voice-msg.user a{color:#fff}
 .free-voice-languages{display:flex;align-items:center;gap:7px}.free-voice-languages span{margin-right:auto;color:#9b9187;font-size:11px}.free-voice-languages button{padding:7px 12px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:transparent;color:#ddd;font:inherit;font-size:11px;cursor:pointer}.free-voice-languages button[aria-pressed="true"]{border-color:#ed101b;background:#ed101b;color:#fff}
 @media(max-width:520px){.free-voice-inner{padding:17px}.free-voice-controls{grid-template-columns:1fr 1fr}.free-voice-input{grid-column:1/-1}.free-voice-log{height:38vh}}
 </style>
@@ -230,12 +231,23 @@ document.getElementById("language").onclick=()=>setLang(lang==="de"?"tr":"de");d
   function addMessage(role, text) {
     const bubble = document.createElement("div");
     bubble.className = "free-voice-msg " + role;
-    bubble.textContent = text;
+    const mapsUrl = "https://www.google.com/maps/search/?api=1&query=BOLET+D%C3%96NER+WIEN%2C+Friedrich-Engels-Platz+21%2C+1200+Wien";
+    const mapsIndex = role === "assistant" ? text.indexOf(mapsUrl) : -1;
+    if (mapsIndex >= 0) {
+      bubble.append(document.createTextNode(text.slice(0, mapsIndex)));
+      const link = document.createElement("a");
+      link.href = mapsUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = assistantLang === "tr" ? "Google Maps'te aç ↗" : "In Google Maps öffnen ↗";
+      bubble.append(link, document.createTextNode(text.slice(mapsIndex + mapsUrl.length)));
+    } else bubble.textContent = text;
     log.appendChild(bubble);
     log.scrollTop = log.scrollHeight;
     if (role === "assistant" && voiceReplies && window.speechSynthesis) {
       window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
+      const spokenText = text.replace(mapsUrl, assistantLang === "tr" ? "Google Maps'te aç" : "In Google Maps öffnen");
+      const utterance = new SpeechSynthesisUtterance(spokenText);
       utterance.lang = assistantLang === "tr" ? "tr-TR" : "de-AT";
       const targetVoicePrefix = assistantLang === "tr" ? "tr" : "de";
       const selectedVoice = window.speechSynthesis.getVoices().find((voice) => voice.lang.toLowerCase().startsWith(targetVoicePrefix));
@@ -582,5 +594,5 @@ document.getElementById("language").onclick=()=>setLang(lang==="de"?"tr":"de");d
   dialog.addEventListener("close", () => { if (recognition) recognition.stop(); if (window.speechSynthesis) window.speechSynthesis.cancel(); });
 })();
 </script>
-<script src="./customer-order.js?v=cart-fixes-20261211"></script>
+<script src="./customer-order.js?v=cart-i18n-20261212"></script>
 </body></html>
