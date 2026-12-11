@@ -5,8 +5,8 @@ import { deliverWithOutbox, notificationText } from "../api/_lib/notification-de
 const exampleOrder = {
   order_number: "42",
   source: "phone",
-  items: [{ name: "Tavuk Döner Sandviç", quantity: 2, unitPriceCents: 490, lineTotalCents: 980 }],
-  total_cents: 980,
+  items: [{ name: "Tavuk Döner Sandviç", quantity: 2, unitPriceCents: 550, lineTotalCents: 1100 }],
+  total_cents: 1100,
   pickup_requested: "in 20 Minuten",
   customer_name: null,
   customer_phone: "+436601234567"
@@ -26,7 +26,7 @@ function createStore(overrides = {}) {
 
 test("Telegram notification contains order number, quantities, total, pickup, source and customer phone", () => {
   const message = notificationText(exampleOrder);
-  for (const value of ["#000042", "2 × Tavuk Döner Sandviç", "4,90 € = 9,80 €", "Gesamt: 9,80 €", "in 20 Minuten", "Telefon", "+436601234567", "noch vom Geschäft zu bestätigen"]) {
+  for (const value of ["#000042", "2 × Tavuk Döner Sandviç", "5,50 € = 11,00 €", "Gesamt: 11,00 €", "in 20 Minuten", "Telefon", "+436601234567", "noch vom Geschäft zu bestätigen"]) {
     assert.equal(message.includes(value), true, value);
   }
 });

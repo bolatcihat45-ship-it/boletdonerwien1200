@@ -6,7 +6,7 @@ Die veröffentlichte BOLET-Seite basiert auf der vorhandenen, deutsch/türkische
 
 Das Projekt enthält Website- und Telefonbestellungen mit gemeinsamer Datenbank. Kunden können Produkte entweder im Browser-Assistenten oder manuell in der Speisekarte auswählen, in den Warenkorb legen, Sonderwünsche notieren und eine gewünschte Abholzeit angeben. Der Checkout sendet eine ausdrücklich bestätigte Bestellung an `/api/orders`. Mitarbeitende sehen dieselben gespeicherten Bestellungen separat unter `/siparisler.html` (der bisherige Pfad `/mitarbeiter.html` bleibt verfügbar) und aktualisieren den Küchenstatus dort.
 
-**Menüfreigabe:** Die Website zeigt eine ausführliche Preisliste; der KI-Katalog enthält bislang nur die vom Betreiber zuletzt genannten, bestätigten Produktpreise. Zwischen der aktuellen Seite und diesem Katalog bestehen noch Preis-/Umfangsunterschiede. `MENU_VERIFIED` ist daher standardmäßig `false` und muss vor jeder Aktivierung erst nach Abgleich gesetzt werden. Solange es `false` ist, lehnt das Backend Telefon- und Website-Bestellungen ab und die Website zeigt den KI-Assistenten als nicht aktiv.
+**Menüfreigabe:** Die Kundenkarte, der Browser-Assistent, der Serverkatalog und der Vapi-Beispielkatalog sind an die vom Betreiber gesendete Preistafel angeglichen. Die Foto-Tafel nennt unter anderem Hühner Döner Sandwich 5,50 €, Rind Döner Sandwich 6,50 €, Pizza Schnitte 1,90 € und Weichkäse 0,80 €. Eine separate Familienpizza für 18 € steht dort nicht; 50 cm ist die große Familiengröße. Der allgemeine Schnitzel-Eintrag mit nur ungefähr bekanntem Preis bleibt für automatische Bestellungen gesperrt. `MENU_VERIFIED` bleibt trotzdem standardmäßig `false`, bis BOLET bestätigt, dass die Foto-Tafel noch aktuell ist. Solange es `false` ist, lehnt das Backend Telefon- und Website-Bestellungen ab.
 
 ## Was implementiert ist
 
@@ -47,7 +47,7 @@ Preise/Angebote können sich ändern. Prüfe sie im jeweiligen Dashboard, bevor 
 
 ### 1. Vercel-Projekt
 
-Das Repo-Projektverzeichnis auf Vercel als Root Directory auswählen. `vercel.json` setzt `npm run build` und `dist`; die API-Dateien im obersten `api/`-Ordner werden als Vercel-Funktionen bereitgestellt. Das Projekt ist statisch mit Vite; für den produktiven kommerziellen Betrieb Vercel-Plan und Budgetlimits vorher prüfen. Lege zunächst ein **Preview-/Staging-Projekt** an und verwende separate Testzugänge.
+Das bestehende Vercel-Projekt `boletdonerwien1200` verwendet `customer-site` als Root Directory. Live sind `https://boletdonerwien1200.vercel.app/` und der Alias `https://boletdonerwien1200.vercel.app/bolet1200wien.html`. `vercel.json` setzt `npm run build` und `dist`; die API-Dateien unter `customer-site/api/` werden in diesem Projekt bereitgestellt. Die aktuelle Kundenwebsite ist bereits veröffentlicht. Für Bestellfunktionen zuerst ein separates Preview-/Staging-Projekt mit Testzugängen verwenden; bis zur Prüfung keine echten Bestellungen freischalten.
 
 ### 2. Neon-Datenbank
 
@@ -109,4 +109,4 @@ Schalter und Prüffelder erst nach erfolgreich abgeschlossener Preview-Prüfung 
 4. `GET /api/status` zeigt nur, ob Einstellungen vorhanden sind; es zeigt keine Geheimnisse.
 5. Vor Livebetrieb Rechts-/Datenschutzangaben, Aufbewahrungsfrist, Ausfallszenario, Nummernweiterleitung, Kostenlimit und Datenschutzrollen prüfen. Erst nach separater Freigabe echte Zugangsdaten in Vercel Production setzen.
 
-Die echte Telefonie, Telegram-Verbindung, Vercel-Bereitstellung und Telefonweiterleitung sind in diesem Repository noch nicht aktiviert oder verifiziert. Vercel-Cron läuft nur nach Production-Deployment; der konfigurierte tägliche Zeitplan ist 03:00 UTC. Vercel startet fehlgeschlagene Cron-Aufrufe nicht automatisch erneut. Die geschützte Wiederholungs-API bleibt deshalb zusätzlich verfügbar. Für Vercel Hobby ist höchstens ein Cron-Lauf pro Tag erlaubt; für den Geschäftsbetrieb Vercel-Plan und Nutzungskosten vor Deploy prüfen.
+Die Vercel-Bereitstellung der Kundenwebsite ist aktiv. Echte Website-/Telefonbestellungen, Telegram-Verbindung und Telefonweiterleitung bleiben abhängig von den Production-Variablen und deren Vorabprüfungen. Live-Status: `https://boletdonerwien1200.vercel.app/api/status`. Vercel-Cron läuft nur nach Production-Deployment; der konfigurierte tägliche Zeitplan ist 03:00 UTC. Vercel startet fehlgeschlagene Cron-Aufrufe nicht automatisch erneut. Die geschützte Wiederholungs-API bleibt deshalb zusätzlich verfügbar. Für Vercel Hobby ist höchstens ein Cron-Lauf pro Tag erlaubt; für den Geschäftsbetrieb Vercel-Plan und Nutzungskosten vor Deploy prüfen.

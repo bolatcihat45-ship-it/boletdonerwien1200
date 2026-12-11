@@ -6,9 +6,18 @@
       "name": "get_bolet_menu",
       "description": "Fetch the current trusted BOLET menu and exact euro prices. Always call this before quoting a price.",
       "strict": true,
-      "parameters": { "type": "object", "properties": {}, "required": [], "additionalProperties": false }
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
     },
-    "server": { "url": "https://YOUR-VERCEL-DOMAIN/api/vapi", "credentialId": "SET_IN_VAPI_DASHBOARD", "timeoutSeconds": 20 }
+    "server": {
+      "url": "https://YOUR-VERCEL-DOMAIN/api/vapi",
+      "credentialId": "SET_IN_VAPI_DASHBOARD",
+      "timeoutSeconds": 20
+    }
   },
   {
     "type": "function",
@@ -27,21 +36,98 @@
             "items": {
               "type": "object",
               "properties": {
-                "productId": { "type": "string", "enum": ["chicken-doner", "beef-doner", "pizza-slice", "family-pizza"] },
-                "quantity": { "type": "integer", "minimum": 1, "maximum": 20 }
+                "productId": {
+                  "type": "string",
+                  "enum": [
+                    "chicken-doner",
+                    "chicken-durum",
+                    "chicken-box",
+                    "chicken-plate",
+                    "beef-doner",
+                    "beef-durum",
+                    "beef-box",
+                    "beef-plate",
+                    "schnitzel-sandwich",
+                    "schnitzel-durum",
+                    "schnitzel-box",
+                    "schnitzel-plate",
+                    "falafel-sandwich",
+                    "falafel-durum",
+                    "falafel-box",
+                    "falafel-plate",
+                    "veggie-sandwich",
+                    "veggie-durum",
+                    "veggie-box",
+                    "pizza-margherita-33",
+                    "pizza-margherita-50",
+                    "pizza-salami-33",
+                    "pizza-salami-50",
+                    "pizza-tonno-33",
+                    "pizza-tonno-50",
+                    "pizza-schinken-33",
+                    "pizza-schinken-50",
+                    "pizza-champignon-33",
+                    "pizza-champignon-50",
+                    "pizza-chicken-doner-33",
+                    "pizza-chicken-doner-50",
+                    "pizza-beef-doner-33",
+                    "pizza-beef-doner-50",
+                    "pizza-slice",
+                    "fries",
+                    "rice",
+                    "salad-box",
+                    "bread",
+                    "white-cheese",
+                    "canned-drink",
+                    "bottled-drink",
+                    "pepsi",
+                    "ayran",
+                    "wild-dragon",
+                    "red-bull",
+                    "mineral-water"
+                  ]
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20
+                }
               },
-              "required": ["productId", "quantity"],
+              "required": [
+                "productId",
+                "quantity"
+              ],
               "additionalProperties": false
             }
           },
-          "pickupRequested": { "type": "string", "minLength": 1, "maxLength": 100, "description": "Caller-requested time, preserving their wording such as 'in 20 minutes' or '17:30'. Never state that it is available or guaranteed." },
-          "customerName": { "type": ["string", "null"], "maxLength": 80, "description": "Name only if the caller volunteered it; do not ask unless needed." }
+          "pickupRequested": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Caller-requested time, preserving their wording such as 'in 20 minutes' or '17:30'. Never state that it is available or guaranteed."
+          },
+          "customerName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 80,
+            "description": "Name only if the caller volunteered it; do not ask unless needed."
+          }
         },
-        "required": ["items", "pickupRequested", "customerName"],
+        "required": [
+          "items",
+          "pickupRequested",
+          "customerName"
+        ],
         "additionalProperties": false
       }
     },
-    "server": { "url": "https://YOUR-VERCEL-DOMAIN/api/vapi", "credentialId": "SET_IN_VAPI_DASHBOARD", "timeoutSeconds": 20 }
+    "server": {
+      "url": "https://YOUR-VERCEL-DOMAIN/api/vapi",
+      "credentialId": "SET_IN_VAPI_DASHBOARD",
+      "timeoutSeconds": 20
+    }
   },
   {
     "type": "function",
@@ -53,13 +139,27 @@
       "parameters": {
         "type": "object",
         "properties": {
-          "draftId": { "type": "string", "format": "uuid" },
-          "customerConfirmationText": { "type": "string", "maxLength": 160, "description": "Exact short affirmative from the customer's last turn, e.g. 'Ja, das ist richtig' or 'Evet, doğru'. Do not paraphrase." }
+          "draftId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "customerConfirmationText": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "Exact short affirmative from the customer's last turn, e.g. 'Ja, das ist richtig' or 'Evet, doğru'. Do not paraphrase."
+          }
         },
-        "required": ["draftId", "customerConfirmationText"],
+        "required": [
+          "draftId",
+          "customerConfirmationText"
+        ],
         "additionalProperties": false
       }
     },
-    "server": { "url": "https://YOUR-VERCEL-DOMAIN/api/vapi", "credentialId": "SET_IN_VAPI_DASHBOARD", "timeoutSeconds": 20 }
+    "server": {
+      "url": "https://YOUR-VERCEL-DOMAIN/api/vapi",
+      "credentialId": "SET_IN_VAPI_DASHBOARD",
+      "timeoutSeconds": 20
+    }
   }
 ]

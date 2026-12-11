@@ -8,10 +8,10 @@ test("uses trusted catalogue prices and calculates line and order totals in cent
     { productId: "pizza-slice", quantity: 3 },
     { productId: "beef-doner", quantity: 1 }
   ]);
-  assert.equal(order.totalCents, 2170);
-  assert.deepEqual(order.items.map((item) => item.unitPriceCents), [490, 200, 590]);
-  assert.deepEqual(order.items.map((item) => item.lineTotalCents), [980, 600, 590]);
-  assert.equal(formatPrice(order.totalCents), "21,70 €");
+  assert.equal(order.totalCents, 2320);
+  assert.deepEqual(order.items.map((item) => item.unitPriceCents), [550, 190, 650]);
+  assert.deepEqual(order.items.map((item) => item.lineTotalCents), [1100, 570, 650]);
+  assert.equal(formatPrice(order.totalCents), "23,20 €");
 });
 
 test("merges repeated product rows to one trusted line", () => {
@@ -21,7 +21,7 @@ test("merges repeated product rows to one trusted line", () => {
   ]);
   assert.equal(order.items.length, 1);
   assert.equal(order.items[0].quantity, 3);
-  assert.equal(order.totalCents, 600);
+  assert.equal(order.totalCents, 570);
 });
 
 test("does not allow approximate Schnitzel price in automated orders", () => {
@@ -54,7 +54,13 @@ test("recognizes explicit Turkish and German confirmation phrases only", () => {
 
 test("server menu exposes real order prices and marks the approximate item unavailable", () => {
   const menu = publicMenu();
-  assert.deepEqual(menu.orderableProducts.map((item) => item.priceCents), [490, 590, 200, 1800]);
+  const prices = new Map(menu.orderableProducts.map((item) => [item.id, item.priceCents]));
+  assert.equal(prices.get("chicken-doner"), 550);
+  assert.equal(prices.get("beef-doner"), 650);
+  assert.equal(prices.get("pizza-slice"), 190);
+  assert.equal(prices.get("white-cheese"), 80);
+  assert.equal(prices.has("family-pizza"), false);
+  assert.equal(menu.orderableProducts.length, 46);
   assert.equal(menu.notOrderable[0].name, "Schnitzel");
   assert.equal(menu.notOrderable[0].reason.includes("Preis nicht bestätigt"), true);
 });

@@ -23,13 +23,13 @@ Telefon ve web siparişleri ortak PostgreSQL sipariş kuyruğuna yazılır. Web 
 
 | Ürün | Fiyat |
 | --- | ---: |
-| Tavuk Döner Sandviç | 4,90 € |
-| Et Döner Sandviç | 5,90 € |
-| Pizzaschnitte — tüm çeşitler | 2,00 € |
-| Familienpizza | 18,00 € |
+| Tavuk Döner Sandviç | 5,50 € |
+| Et Döner Sandviç | 6,50 € |
+| Pizza Schnitte | 1,90 € |
+| Weichkäse / Beyaz peynir | 0,80 € |
 | Schnitzel Sandwich | 5,50 € (menü fotoğrafından) |
 
-Fiyatlar işletme sahibinin paylaştığı bilgiler ve menü fotoğrafından aktarılmıştır. Son yayımdan önce fiyatları, ürün adlarını ve alerjen/içerik bilgilerini işletmede doğrulayın; sipariş kapısı `MENU_VERIFIED` kontrolü tamamlanana kadar kapalıdır.
+Fiyatlar işletmenin paylaştığı menü fotoğrafına göre güncellenmiştir. Fotoğrafta ayrı bir Familienpizza satırı yok; 50 cm pizza büyük/aile boyu olarak sunulur. Schnitzel için fotoğraftaki dört seçenek kullanılabilir; menüdeki genel “Schnitzel” satırı yalnızca yaklaşık fiyat içerdiğinden otomatik siparişe kapalıdır. İşletme bu görselin güncel olduğunu doğrulayana kadar `MENU_VERIFIED` kapısı kapalı kalmalıdır. Alerjen/içerik bilgileri işletmede teyit edilmelidir.
 
 ## Geliştirme
 
@@ -107,5 +107,5 @@ Uygulamadaki yemek ve ortam fotoğrafları uzak Unsplash görsel adreslerinden y
 
 ## Vercel deployment
 
-Set the Vercel project Root Directory to `customer-site`. The Vercel API handlers live in `customer-site/api` and are available only when this project root is selected.
+The Vercel project `boletdonerwien1200` deploys the customer site from the `customer-site` Root Directory. Its current public URL is `https://boletdonerwien1200.vercel.app/bolet1200wien.html`. Build command: `npm run build`; output: `dist`. The Vercel API handlers in `customer-site/api` are available because this Root Directory is selected. Real website orders remain disabled until all production settings and preflight checks are present.
 

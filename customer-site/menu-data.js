@@ -5,11 +5,11 @@ const entry = (id, name, german, category, priceCents, extra = {}) => ({
 });
 
 const products = [
-  entry("chicken-doner", "Tavuk Döner Sandviç", "Hühner Döner Sandwich", "doner", 490, { aliases: ["tavuk döner", "hühner döner", "chicken doner"] }),
+  entry("chicken-doner", "Tavuk Döner Sandviç", "Hühner Döner Sandwich", "doner", 550, { aliases: ["tavuk döner", "hühner döner", "chicken doner"] }),
   entry("chicken-durum", "Tavuk Döner Dürüm", "Hühner Döner Dürüm", "doner", 650),
   entry("chicken-box", "Tavuk Döner Box", "Hühner Döner Box", "doner", 690),
   entry("chicken-plate", "Tavuk Döner Tabak", "Hühner Döner Teller", "doner", 1190),
-  entry("beef-doner", "Et Döner Sandviç", "Rind Döner Sandwich", "doner", 590, { aliases: ["et döner", "rind döner", "beef doner"] }),
+  entry("beef-doner", "Et Döner Sandviç", "Rind Döner Sandwich", "doner", 650, { aliases: ["et döner", "rind döner", "beef doner"] }),
   entry("beef-durum", "Et Döner Dürüm", "Rind Döner Dürüm", "doner", 750),
   entry("beef-box", "Et Döner Box", "Rind Döner Box", "doner", 790),
   entry("beef-plate", "Et Döner Tabak", "Rind Döner Teller", "doner", 1390),
@@ -40,14 +40,13 @@ const products = [
   entry("pizza-chicken-doner-50", "Tavuk Dönerli Pizza · 50 cm", "Döner Pizza Huhn · 50 cm", "pizza", 1790),
   entry("pizza-beef-doner-33", "Et Dönerli Pizza · 33 cm", "Döner Pizza Rind · 33 cm", "pizza", 1090),
   entry("pizza-beef-doner-50", "Et Dönerli Pizza · 50 cm", "Döner Pizza Rind · 50 cm", "pizza", 1990),
-  entry("pizza-slice", "Pizza Schnitte", "Pizza Schnitte", "pizza", 200),
-  entry("family-pizza", "Familienpizza", "Familienpizza", "pizza", 1800),
+  entry("pizza-slice", "Pizza Schnitte", "Pizza Schnitte", "pizza", 190),
 
   entry("fries", "Patates Kızartması", "Pommes", "sides", 290),
   entry("rice", "Pilav", "Reis", "sides", 290),
   entry("salad-box", "Salata Box", "Salat Box", "sides", 290),
   entry("bread", "Ekmek", "Brot", "sides", 100),
-  entry("white-cheese", "Beyaz Peynir", "Weichkäse", "sides", 50),
+  entry("white-cheese", "Beyaz Peynir", "Weichkäse", "sides", 80),
   entry("canned-drink", "Kutu İçecek", "Dosengetränk", "drinks", 250),
   entry("bottled-drink", "Şişe İçecek", "Flaschengetränk", "drinks", 300),
   entry("pepsi", "Pepsi", "Pepsi", "drinks", 200),
