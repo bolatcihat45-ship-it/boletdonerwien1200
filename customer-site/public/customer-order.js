@@ -6,7 +6,11 @@
   const catalog = new Map();
   const cart = new Map();
   const money = (cents) => new Intl.NumberFormat(document.documentElement.lang === "tr" ? "tr-TR" : "de-AT", { style: "currency", currency: "EUR" }).format(cents / 100);
-  const t = (turkish, german) => document.documentElement.lang === "tr" ? turkish : german;
+  let latestTranslation = null;
+  const t = (turkish, german) => {
+    latestTranslation = { tr: turkish, de: german };
+    return document.documentElement.lang === "tr" ? turkish : german;
+  };
   const saved = (() => { try { return JSON.parse(localStorage.getItem("bolet-cart-v1") || "[]"); } catch { return []; } })();
   let ordersEnabled = false;
   let orderKey = (() => { try { return localStorage.getItem("bolet-order-key-v1") || ""; } catch { return ""; } })();
@@ -175,6 +179,8 @@
     document.getElementById("orderConfirmationLabel").textContent = tr ? "Ürünleri ve menü toplamını kontrol ettim. Siparişimi yalnızca gel-al için BOLET'e gönderiyorum; istenen saat işletme tarafından teyit edilir." : "Ich habe Produkte und Zwischensumme geprüft. Ich sende die Bestellung zur Selbstabholung an BOLET; die gewünschte Zeit muss vom Geschäft bestätigt werden.";
     document.getElementById("placeOrder").textContent = tr ? "Jetzt bestellen · BOLET'e gönder" : "Jetzt bestellen · an BOLET senden";
     document.getElementById("extraPriceHint").textContent = tr ? "Özel istekler fiyata dahil değildir. Ek malzeme veya değişiklik ücreti varsa BOLET teyit eder. Teslimat yoktur; yalnızca gel-al." : "Sonderwünsche sind nicht eingepreist. BOLET bestätigt mögliche Aufpreise für Extras oder Änderungen. Keine Lieferung, nur Selbstabholung.";
+    const state = document.getElementById("customerOrderState");
+    if (state?.dataset.tr && state?.dataset.de) state.textContent = tr ? state.dataset.tr : state.dataset.de;
     renderCart();
   }
 
@@ -208,7 +214,16 @@
 
   function updateState(message, kind = "") {
     const state = document.getElementById("customerOrderState");
-    state.textContent = message;
+    const text = String(message);
+    const language = document.documentElement.lang === "tr" ? "tr" : "de";
+    if (latestTranslation && text === latestTranslation[language]) {
+      state.dataset.tr = latestTranslation.tr;
+      state.dataset.de = latestTranslation.de;
+    } else {
+      delete state.dataset.tr;
+      delete state.dataset.de;
+    }
+    state.textContent = text;
     state.dataset.kind = kind;
   }
 
